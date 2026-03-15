@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prestige Sweeper</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Bricolage+Grotesque:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Incremental Risk Puzzle</p>
+        <h1>Prestige Sweeper</h1>
+        <p class="hero-copy">
+          Click safe tiles to earn Minesweeper Points, survive near-misses with upgrades,
+          and eventually cash out for Golden Points that permanently supercharge future runs.
+        </p>
+      </div>
+      <div class="hero-card">
+        <div class="metric">
+          <span class="metric-label">Minesweeper Points</span>
+          <strong id="pointsDisplay">0</strong>
+        </div>
+        <div class="metric">
+          <span class="metric-label">Golden Points</span>
+          <strong id="goldenPointsDisplay">0</strong>
+        </div>
+        <div class="metric">
+          <span class="metric-label">Best Run</span>
+          <strong id="bestRunDisplay">0</strong>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-grid">
+      <section class="panel game-panel">
+        <div class="panel-header">
+          <div>
+            <p class="panel-kicker">Board</p>
+            <h2>Risk Field</h2>
+          </div>
+          <div class="button-row">
+            <button id="newBoardButton" class="secondary-button">New Board</button>
+            <button id="resetSaveButton" class="danger-button">Hard Reset</button>
+          </div>
+        </div>
+
+        <div class="status-grid">
+          <div class="status-card">
+            <span>Safe Tiles Clicked</span>
+            <strong id="safeClicksDisplay">0</strong>
+          </div>
+          <div class="status-card">
+            <span>Board Size</span>
+            <strong id="boardSizeDisplay">6 x 6</strong>
+          </div>
+          <div class="status-card">
+            <span>Mines</span>
+            <strong id="mineCountDisplay">6</strong>
+          </div>
+          <div class="status-card">
+            <span>Bomb Hits Left</span>
+            <strong id="livesDisplay">1</strong>
+          </div>
+        </div>
+
+        <div class="board-toolbar">
+          <p id="statusMessage">Find the safe path. Every correct tile is worth points.</p>
+          <label class="flag-toggle">
+            <input type="checkbox" id="flagModeToggle">
+            <span>Flag mode</span>
+          </label>
+        </div>
+
+        <div id="board" class="board" aria-label="Minesweeper Board"></div>
+      </section>
+
+      <aside class="side-column">
+        <section class="panel">
+          <div class="panel-header compact">
+            <div>
+              <p class="panel-kicker">Economy</p>
+              <h2>Upgrades</h2>
+            </div>
+          </div>
+          <div id="upgradeList" class="upgrade-list"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header compact">
+            <div>
+              <p class="panel-kicker">Legacy</p>
+              <h2>Golden Upgrades</h2>
+            </div>
+          </div>
+          <div id="goldenUpgradeList" class="upgrade-list"></div>
+        </section>
+
+        <section class="panel prestige-panel">
+          <div class="panel-header compact">
+            <div>
+              <p class="panel-kicker">Ascension</p>
+              <h2>Prestige Core</h2>
+            </div>
+          </div>
+          <p class="prestige-copy">
+            Prestige unlocks once every normal upgrade is maxed and you have at least
+            2,000,000,000 Minesweeper Points.
+          </p>
+          <div class="status-card prestige-card">
+            <span>Prestige Reward</span>
+            <strong id="prestigeRewardDisplay">0 Golden Points</strong>
+          </div>
+          <button id="prestigeButton" class="prestige-button" disabled>Prestige Run</button>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
